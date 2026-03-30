@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Dracula Theme Colors - Refined for cinematic feel */
+  --bg-primary: #191A21; /* Slightly darker than default Dracula */
+  --bg-secondary: #21222C;
+  --bg-tertiary: #282A36;
+  --bg-overlay: rgba(25, 26, 33, 0.75);
+  
+  --text-primary: #F8F8F2;
+  --text-secondary: #C2C2CB; /* Slightly brighter for readability */
+  --text-muted: #8B8B9E;
+  
+  --accent-purple: #BD93F9;
+  --accent-cyan: #8BE9FD;
+  --accent-pink: #FF79C6;
+  --accent-green: #50FA7B;
+  --accent-orange: #FFB86C;
+  --accent-yellow: #F1FA8C;
+  
+  /* Font Families */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset and Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: initial; /* Handled by Lenis */
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 0.5em;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin-bottom: 1.2em;
+  color: var(--text-secondary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: var(--font-display);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+.section-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+html[data-performance='lite'] .section-container,
+html[data-performance='lite'] .contact-wrapper,
+html[data-performance='lite'] .footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
+html[data-performance='lite'] .parallax-layer {
+  will-change: auto;
+}
+
+html[data-performance='lite'] .layer-distant,
+html[data-performance='lite'] .layer-far,
+html[data-performance='lite'] .layer-forest {
+  display: none !important;
+}
+
+html[data-performance='lite'] .layer-distant svg,
+html[data-performance='lite'] .layer-far svg,
+html[data-performance='lite'] .layer-back svg,
+html[data-performance='lite'] .layer-forest svg,
+html[data-performance='lite'] .layer-mid svg,
+html[data-performance='lite'] .layer-foothills svg,
+html[data-performance='lite'] .layer-front svg {
+  filter: none !important;
+}
+
+html[data-performance='lite'] .hero-scroll-indicator,
+html[data-performance='lite'] .btn-outline,
+html[data-performance='lite'] .navbar.scrolled,
+html[data-performance='lite'] .nav-toggle,
+html[data-performance='lite'] .nav-links {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-performance='lite'] .navbar.scrolled,
+html[data-performance='lite'] .nav-toggle,
+html[data-performance='lite'] .nav-links,
+html[data-performance='lite'] .skill-category,
+html[data-performance='lite'] .timeline-content,
+html[data-performance='lite'] .project-card,
+html[data-performance='lite'] .contact-item {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18) !important;
+}
+
+html[data-performance='lite'] .project-visual::after {
+  width: 110px !important;
+  height: 110px !important;
+  opacity: 0.08 !important;
+  filter: none !important;
+}
+
+html[data-performance='lite'] .skill-category:hover,
+html[data-performance='lite'] .project-card:hover,
+html[data-performance='lite'] .timeline-item:hover .timeline-content,
+html[data-performance='lite'] .contact-item:hover,
+html[data-performance='lite'] .btn-primary:hover,
+html[data-performance='lite'] .btn-outline:hover {
+  transform: none !important;
+}
+
+html[data-performance='lite'] .project-card:hover .project-visual svg {
+  transform: none !important;
+}
+
+html[data-performance='lite'] .timeline-item:hover .timeline-dot {
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .section-container {
+    padding: 5rem 1.5rem;
+  }
+}
+
+/* Lenis Recommended CSS */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Utilities */
+.text-cyan { color: var(--accent-cyan); }
+.text-purple { color: var(--accent-purple); }
+.text-pink { color: var(--accent-pink); }
+.text-green { color: var(--accent-green); }
